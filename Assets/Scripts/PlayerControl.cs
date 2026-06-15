@@ -31,10 +31,8 @@ public class PlayerControl : MonoBehaviour
 
     void Awake()
     {
-        // 240Hz 优化：提高物理频率，关闭 VSync
-        Time.fixedDeltaTime = 1f / 120f;
-        Application.targetFrameRate = 240;
-        QualitySettings.vSyncCount = 0;
+        // 移除了 240Hz 硬编码优化，让 Unity 自动适配当前显示器的刷新率
+        // 之前 Time.fixedDeltaTime = 1/120、targetFrameRate = 240 在其他电脑上会导致问题
     }
 
     void Start()

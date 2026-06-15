@@ -6,9 +6,9 @@ using UnityEngine.UI;
 public class GameOverUI : MonoBehaviour
 {
     [Header("UI References")]
-    public GameObject gameOverPanel;    // ÓÎÏ·½áÊøÃæ°å
-    public GameObject adPanel;          // ¹ã¸æÃæ°å
-    public Text countdownText;          // µ¹¼ÆÊ±ÎÄ±¾£¨Ìæ»»Ö®Ç°µÄtext±äÁ¿£¬Ã÷È·ÓÃÍ¾£©
+    public GameObject gameOverPanel;    // ï¿½ï¿½Ï·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    public GameObject adPanel;          // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    public Text countdownText;          // ï¿½ï¿½ï¿½ï¿½Ê±ï¿½Ä±ï¿½ï¿½ï¿½ï¿½æ»»Ö®Ç°ï¿½ï¿½textï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È·ï¿½ï¿½Í¾ï¿½ï¿½
 
     [Header("Buttons")]
     public Button restartButton;
@@ -16,88 +16,88 @@ public class GameOverUI : MonoBehaviour
     public Button watchAdButton;
 
     [Header("Player Reference")]
-    public PlayerHealth playerHealth;   // ÊÖ¶¯ÍÏÈëÍæ¼ÒµÄPlayerHealth×é¼þ
+    public PlayerHealth playerHealth;   // ï¿½Ö¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òµï¿½PlayerHealthï¿½ï¿½ï¿½
 
-    private int countdownTime = 10;     // µ¹¼ÆÊ±ÃëÊý
+    private int countdownTime = 10;     // ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½
 
     void Start()
     {
-        // ³õÊ¼»¯Ãæ°å×´Ì¬
+        // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬
         gameOverPanel.SetActive(false);
         adPanel.SetActive(false);
 
-        // ¶¯Ì¬°ó¶¨°´Å¥ÊÂ¼þ
+        // ï¿½ï¿½Ì¬ï¿½ó¶¨°ï¿½Å¥ï¿½Â¼ï¿½
         restartButton.onClick.AddListener(RestartGame);
         exitButton.onClick.AddListener(ExitGame);
-        watchAdButton.onClick.AddListener(ShowAdPanel); // °ó¶¨¹Û¿´¹ã¸æ°´Å¥
+        watchAdButton.onClick.AddListener(ShowAdPanel); // ï¿½ó¶¨¹Û¿ï¿½ï¿½ï¿½æ°´Å¥
     }
 
-    // ÏÔÊ¾¹ã¸æÃæ°å²¢¿ªÊ¼µ¹¼ÆÊ±
+    // ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½å²¢ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ê±
     public void ShowAdPanel()
     {
-        Debug.Log("ÏÔÊ¾¹ã¸æÃæ°å£¬¿ªÊ¼µ¹¼ÆÊ±...");
-        gameOverPanel.SetActive(false); // Òþ²ØÓÎÏ·½áÊøÃæ°å
-        adPanel.SetActive(true);        // ÏÔÊ¾¹ã¸æÃæ°å
-        countdownTime = 15;             // ÖØÖÃµ¹¼ÆÊ±
-        StartCoroutine(CountdownCoroutine()); // Æô¶¯µ¹¼ÆÊ±Ð­³Ì
+        Debug.Log("ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½å£¬ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ê±...");
+        gameOverPanel.SetActive(false); // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        adPanel.SetActive(true);        // ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        countdownTime = 15;             // ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½Ê±
+        StartCoroutine(CountdownCoroutine()); // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±Ð­ï¿½ï¿½
     }
 
-    // µ¹¼ÆÊ±Ð­³Ì
-    // ÔÚGameOverUI½Å±¾ÖÐ
+    // ï¿½ï¿½ï¿½ï¿½Ê±Ð­ï¿½ï¿½
+    // ï¿½ï¿½GameOverUIï¿½Å±ï¿½ï¿½ï¿½
     IEnumerator CountdownCoroutine()
     {
         while (countdownTime > 0)
         {
-            // ¹Ø¼ü£ºÓÃµ¹¼ÆÊ±ÃëÊý¸üÐÂÎÄ±¾£¨±ØÐë°üº¬±äÁ¿countdownTime£©
-            countdownText.text = $"{countdownTime}Ãëºó¸´»î"; 
-            yield return new WaitForSecondsRealtime(1f); // µÈ´ý1Ãë£¨²»ÊÜTime.timeScaleÓ°Ïì£©
-            countdownTime--; // ÃëÊý¼õ1
+            // ï¿½Ø¼ï¿½ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½countdownTimeï¿½ï¿½
+            countdownText.text = $"{countdownTime}ï¿½ï¿½ó¸´»ï¿½";
+            yield return new WaitForSecondsRealtime(1f); // ï¿½È´ï¿½1ï¿½ë£¨ï¿½ï¿½ï¿½ï¿½Time.timeScaleÓ°ï¿½ì£©
+            countdownTime--; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1
         }
 
-        // µ¹¼ÆÊ±½áÊøºóÎÄ±¾ÌáÊ¾
-        countdownText.text = "µ¹¼ÆÊ±½áÊø£¬¸´»îÖÐ...";
-        RevivePlayer(); // µ÷ÓÃ¸´»î·½·¨
+        // ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä±ï¿½ï¿½ï¿½Ê¾
+        countdownText.text = "ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½...";
+        RevivePlayer(); // ï¿½ï¿½ï¿½Ã¸ï¿½ï¿½î·½ï¿½ï¿½
     }
 
 
     public void ShowGameOver()
     {
-        Debug.Log("GameOverUI: ShowGameOver called."); // µ÷ÊÔÈÕÖ¾
+        Debug.Log("GameOverUI: ShowGameOver called."); // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¾
 
-        // ÔÝÍ£ÓÎÏ·
-        // Time.timeScale ¿ØÖÆÓÎÏ·Ê±¼äµÄÁ÷ÊÅËÙ¶È¡£
-        // 0 ±íÊ¾ÍêÈ«ÔÝÍ££¬1 ±íÊ¾Õý³£ËÙ¶È¡£
+        // ï¿½ï¿½Í£ï¿½ï¿½Ï·
+        // Time.timeScale ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï·Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ù¶È¡ï¿½
+        // 0 ï¿½ï¿½Ê¾ï¿½ï¿½È«ï¿½ï¿½Í£ï¿½ï¿½1 ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½Ù¶È¡ï¿½
         Time.timeScale = 0f;
         Debug.Log("GameOverUI: Game paused (Time.timeScale = 0).");
 
-        // ÏÔÊ¾ÓÎÏ·½áÊøÃæ°å
+        // ï¿½ï¿½Ê¾ï¿½ï¿½Ï·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         gameOverPanel.SetActive(true);
         Debug.Log("GameOverUI: GameOverPanel activated.");
     }
 
-    // ¸´»îÍæ¼Ò
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     void RevivePlayer()
     {
-        adPanel.SetActive(false); // Òþ²Ø¹ã¸æÃæ°å
-        Time.timeScale = 1f;      // »Ö¸´ÓÎÏ·Ê±¼ä
+        adPanel.SetActive(false); // ï¿½ï¿½ï¿½Ø¹ï¿½ï¿½ï¿½ï¿½ï¿½
+        Time.timeScale = 1f;      // ï¿½Ö¸ï¿½ï¿½ï¿½Ï·Ê±ï¿½ï¿½
 
-        // ÖØÖÃÍæ¼Ò×´Ì¬£¨HP=50£¬¼¤»îÍæ¼Ò£©
-        playerHealth.Resurrect(20); // µ÷ÓÃPlayerHealthÖÐµÄ¸´»î·½·¨
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½HP=50ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò£ï¿½
+        playerHealth.Resurrect(20); // ï¿½ï¿½ï¿½ï¿½PlayerHealthï¿½ÐµÄ¸ï¿½ï¿½î·½ï¿½ï¿½
     }
 
-    // ÖØÐÂ¿ªÊ¼ÓÎÏ·£¨±£³Ö²»±ä£©
+    // ï¿½ï¿½ï¿½Â¿ï¿½Ê¼ï¿½ï¿½Ï·ï¿½ï¿½ï¿½ï¿½ï¿½Ö²ï¿½ï¿½ä£©
     public void RestartGame()
     {
-        Debug.Log("ÖØÐÂ¿ªÊ¼ÓÎÏ·");
+        Debug.Log("ï¿½ï¿½ï¿½Â¿ï¿½Ê¼ï¿½ï¿½Ï·");
         Time.timeScale = 1f;
         ScoreText.score = 0;
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
     }
 
-    // ÍË³öÓÎÏ·£¨±£³Ö²»±ä£©
+    // ï¿½Ë³ï¿½ï¿½ï¿½Ï·ï¿½ï¿½ï¿½ï¿½ï¿½Ö²ï¿½ï¿½ä£©
     public void ExitGame()
     {
-        Debug.Log("ÍË³öÓÎÏ·");
+        Debug.Log("ï¿½Ë³ï¿½ï¿½ï¿½Ï·");
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
