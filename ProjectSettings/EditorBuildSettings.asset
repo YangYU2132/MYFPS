@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Start.unity
+    guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
+    path: Assets/Scenes/CityNew.unity
+    guid: 88e2ce9ba5e5fe54dbb8eb1fb3d2ef0a
+  - enabled: 1
+    path: Assets/Scenes/GameComplete.unity
+    guid: 62702d72dcca06743ac976a6ec22df6f
+  - enabled: 1
+    path: Assets/Scenes/RankingList.unity
+    guid: af469100978e06a4dab4ce9139dbdf61
+  m_configObjects: {}
